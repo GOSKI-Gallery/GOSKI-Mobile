@@ -95,9 +95,9 @@ const SinglePost = ({ post }: { post: any }) => {
       </View>
 
       {postImageError ? (
-        <View className="w-full aspect-square bg-zinc-50 dark:bg-zinc-800 rounded-xl" />
+        <View className="w-full aspect-square bg-zinc-800 dark:bg-zinc-700 rounded-xl" />
       ) : (
-        <View className="w-full aspect-square bg-zinc-50 dark:bg-zinc-800 rounded-xl overflow-hidden">
+        <View className="w-full aspect-square bg-zinc-800 dark:bg-zinc-700 rounded-xl overflow-hidden">
           <Image
             source={{ uri: post.image_url }}
             onError={() => setPostImageError(true)}
