@@ -8,11 +8,13 @@ import { useThemeStore } from "../../states/useThemeStore";
 
 interface styledTextInputProps extends TextInputProps {
   icon?: React.ReactNode;
+  error?: string;
 }
 
 const StyledTextInput: React.FC<styledTextInputProps> = ({
   icon,
   className = "",
+  error,
   ...props
 }) => {
   const isDark = useThemeStore((s) => s.isDark);
@@ -25,8 +27,14 @@ const StyledTextInput: React.FC<styledTextInputProps> = ({
         })
       : icon;
 
+  const borderColor = error
+    ? "border-red-500"
+    : isDark
+      ? "border-zinc-700 dark:border-zinc-500"
+      : "border-zinc-700";
+
   return (
-    <View className="flex-row items-center bg-zinc-950 dark:bg-zinc-950 rounded-xl w-full px-4 h-14 border border-zinc-700 dark:border-zinc-500">
+    <View className={`flex-row items-center bg-zinc-950 dark:bg-zinc-950 rounded-xl w-full px-4 h-14 border ${borderColor} ${error ? "focus-within:ring-2 focus-within:ring-red-500/20" : ""}`}>
       {themedIcon && <View className="mr-3 opacity-30">{themedIcon}</View>}
       <TextInput
         placeholderTextColor="#a1a1aa"

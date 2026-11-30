@@ -74,8 +74,8 @@ describe('LoginForm', () => {
 
     const { getByPlaceholderText, getByText } = render(<LoginForm />);
 
-    fireEvent.changeText(getByPlaceholderText('Email'), 'carlos@goski.com');
-    fireEvent.changeText(getByPlaceholderText('Senha'), '123456');
+    fireEvent.changeText(getByPlaceholderText('Seu e-mail'), 'carlos@goski.com');
+    fireEvent.changeText(getByPlaceholderText('Sua senha'), '123456');
     fireEvent.press(getByText('Entrar'));
 
     await waitFor(() => {
@@ -101,8 +101,8 @@ describe('LoginForm', () => {
 
     const { getByText, getByPlaceholderText } = render(<LoginForm />);
 
-    fireEvent.changeText(getByPlaceholderText('Email'), 'error@test.com');
-    fireEvent.changeText(getByPlaceholderText('Senha'), 'wrong');
+    fireEvent.changeText(getByPlaceholderText('Seu e-mail'), 'error@test.com');
+    fireEvent.changeText(getByPlaceholderText('Sua senha'), 'wrong');
     fireEvent.press(getByText('Entrar'));
 
     await waitFor(() => {
