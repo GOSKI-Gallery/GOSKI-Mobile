@@ -9,7 +9,7 @@ export default function RegisterScreen() {
   return (
     <ScreenWrapper>
       <View className="flex flex-col items-center w-full pt-10 pb-6">
-        <AuthHeader toGo="/">Faça seu login.</AuthHeader>
+        <AuthHeader toGo="/(auth)">Faça seu login.</AuthHeader>
 
         <View className="flex flex-col justify-center items-start px-6 pt-16 w-full">
           <View className="flex flex-col justify-center items-start pb-6">
