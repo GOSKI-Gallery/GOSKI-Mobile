@@ -14,7 +14,7 @@ test.describe('GOSKI Mobile App Visual Tests (static pages)', () => {
   for (const pageName of PAGES) {
     for (const theme of THEMES) {
       test.beforeEach(async ({ page }: { page: any }) => {
-        await page.addInitScript((t) => {
+        await page.addInitScript((t: string) => {
           localStorage.setItem('theme', t);
           document.documentElement.setAttribute('data-theme', t);
         }, theme);
