@@ -34,7 +34,7 @@ const StyledTextInput: React.FC<styledTextInputProps> = ({
       : "border-zinc-700";
 
   return (
-    <View className={`flex-row items-center bg-zinc-950 dark:bg-zinc-950 rounded-xl w-full px-4 h-14 border ${borderColor} ${error ? "focus-within:ring-2 focus-within:ring-red-500/20" : ""}`}>
+    <View className={`flex-row items-center bg-zinc-100 dark:bg-zinc-950 rounded-xl w-full px-4 h-14 border ${borderColor} ${error ? "focus-within:ring-2 focus-within:ring-red-500/20" : ""}`}>
       {themedIcon && <View className="mr-3 opacity-30">{themedIcon}</View>}
       <TextInput
         placeholderTextColor="#a1a1aa"
