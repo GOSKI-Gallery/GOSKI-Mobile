@@ -49,10 +49,10 @@ describe('RegisterForm', () => {
     const showAlertSpy = jest.spyOn(useAlertStore.getState(), 'showAlert');
     const { getByPlaceholderText, getByText } = render(<RegisterForm />);
 
-    fireEvent.changeText(getByPlaceholderText('Username'), 'carlos');
-    fireEvent.changeText(getByPlaceholderText('Email'), 'carlos@goski.com');
-    fireEvent.changeText(getByPlaceholderText('Senha'), 'senha123');
-    fireEvent.changeText(getByPlaceholderText('Confirmar Senha'), 'senha456');
+    fireEvent.changeText(getByPlaceholderText('Seu username'), 'carlos');
+    fireEvent.changeText(getByPlaceholderText('Seu e-mail'), 'carlos@goski.com');
+    fireEvent.changeText(getByPlaceholderText('Sua senha'), 'senha123');
+    fireEvent.changeText(getByPlaceholderText('Confirme sua senha'), 'senha456');
 
     fireEvent.press(getByText('Registrar'));
 
@@ -72,10 +72,10 @@ describe('RegisterForm', () => {
 
     const { getByPlaceholderText, getByText } = render(<RegisterForm />);
 
-    fireEvent.changeText(getByPlaceholderText('Username'), 'carlos');
-    fireEvent.changeText(getByPlaceholderText('Email'), 'carlos@goski.com');
-    fireEvent.changeText(getByPlaceholderText('Senha'), 'senha123');
-    fireEvent.changeText(getByPlaceholderText('Confirmar Senha'), 'senha123');
+    fireEvent.changeText(getByPlaceholderText('Seu username'), 'carlos');
+    fireEvent.changeText(getByPlaceholderText('Seu e-mail'), 'carlos@goski.com');
+    fireEvent.changeText(getByPlaceholderText('Sua senha'), 'senha123');
+    fireEvent.changeText(getByPlaceholderText('Confirme sua senha'), 'senha123');
     
     fireEvent.press(getByText('Registrar'));
 

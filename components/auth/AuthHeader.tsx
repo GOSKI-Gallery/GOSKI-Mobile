@@ -16,12 +16,12 @@ const AuthHeader = ({ children = "", toGo }: AuthHeaderProps) => {
   return (
     <View className="flex flex-row items-center justify-between w-full pt-5 px-5">
       <View className="flex flex-row justify-between items-center">
-        <LogoSvg color={isDark ? "#ffffff" : "#18181b"} size={48} />
-        <Text className="font-bold text-3xl dark:text-white">GOSKI</Text>
+        <LogoSvg color={isDark ? "#fafafa" : "#18181b"} size={48} />
+        <Text className="font-bold text-3xl text-zinc-100 dark:text-zinc-100">GOSKI</Text>
       </View>
 
       <TouchableOpacity onPress={() => router.push(toGo)}>
-        <Text className="font-bold text-2xl dark:text-white">{children}</Text>
+        <Text className="font-bold text-xl text-zinc-500 dark:text-zinc-400">{children}</Text>
       </TouchableOpacity>
     </View>
   );
