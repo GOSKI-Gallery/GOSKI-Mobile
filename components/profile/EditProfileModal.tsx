@@ -150,7 +150,7 @@ const EditProfileModal = ({
           style={{ justifyContent: "flex-end" }}
         >
           <View
-            className="bg-white dark:bg-zinc-900 rounded-t-[35px] p-6 shadow-2xl space-y-6"
+            className="bg-zinc-50 dark:bg-zinc-950 rounded-t-[35px] p-6 shadow-2xl space-y-6"
             style={{ height: height * 0.85 }}
           >
           <View className="items-center">
