@@ -51,17 +51,18 @@ jobs:
       - name: Install Playwright browsers
         run: npx playwright install
 
-      - name: Start Expo web server
+      - name: Start static file server
         run: |
-          npm expo start --web --port 19006 &
-          EXPO_PID=$!
-          sleep 15
-          echo "EXPO_PID=$EXPO_PID" >> $GITHUB_ENV
+          cd tests/visual/static
+          python3 -m http.server 8080 &
+          SERVER_PID=$!
+          sleep 3
+          echo "SERVER_PID=$SERVER_PID" >> $GITHUB_ENV
 
       - name: Run Playwright visual tests
         run: npx playwright test tests/visual/
         env:
-          BASE_URL: http://localhost:19006
+          BASE_URL: http://localhost:8080
           EXPO_PUBLIC_SUPABASE_URL: ${{ secrets.EXPO_PUBLIC_SUPABASE_URL || 'https://fake-url.supabase.co' }}
           EXPO_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.EXPO_PUBLIC_SUPABASE_ANON_KEY || 'fake-key' }}
 
