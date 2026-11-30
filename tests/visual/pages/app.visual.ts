@@ -5,7 +5,8 @@ import { viewports, breakpoints } from '../fixtures/viewports';
 
 test.describe('GOSKI Mobile App Visual Tests', () => {
   test.beforeEach(async ({ page }: { page: any }) => {
-    await page.goto('/');
+    const baseUrl = process.env.BASE_URL || 'http://localhost:19006';
+    await page.goto(baseUrl);
     await page.waitForLoadState('networkidle');
   });
 

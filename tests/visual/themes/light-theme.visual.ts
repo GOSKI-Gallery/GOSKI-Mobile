@@ -5,11 +5,12 @@ import { viewports, breakpoints } from '../fixtures/viewports';
 
 test.describe('GOSKI Mobile - Light Theme Visual Tests', () => {
   test.beforeEach(async ({ page }: { page: any }) => {
+    const baseUrl = process.env.BASE_URL || 'http://localhost:19006';
     await page.addInitScript(() => {
       localStorage.setItem('theme', 'light');
       document.documentElement.setAttribute('data-theme', 'light');
     });
-    await page.goto('/');
+    await page.goto(baseUrl);
     await page.waitForLoadState('networkidle');
   });
 
