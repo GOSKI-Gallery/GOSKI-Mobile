@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-br" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feed - GOSKI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { font-family: 'Instrument Sans', sans-serif; }
+        .krona { font-family: 'Krona One', display; }
+        @import url('https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;700;900&family=Krona+One&display=swap');
+    </style>
+</head>
+<body class="bg-zinc-950 min-h-screen flex flex-col">
+    <header class="flex items-center justify-between w-full pt-5 px-5 bg-zinc-950 sticky top-0 z-50">
+        <div class="flex items-center cursor-pointer">
+            <a href="/" class="flex items-center group text-zinc-900 dark:text-white">
+                <img src="https://via.placeholder.com/64" alt="GOSKI" class="w-8 h-8 rounded-full">
+                <h1 class="krona text-3xl text-zinc-100 ml-3">GOSKI</h1>
+            </a>
+        </div>
+        <nav class="hidden md:flex items-center gap-1">
+            <a href="#" class="px-4 py-2 text-xs font-bold uppercase tracking-tight bg-zinc-800 text-zinc-100 rounded-xl">Dashboard</a>
+            <a href="#" class="px-4 py-2 text-xs font-bold uppercase tracking-tight text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800 rounded-xl transition-colors">Usuários</a>
+            <a href="#" class="px-4 py-2 text-xs font-bold uppercase tracking-tight text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800 rounded-xl transition-colors">Posts</a>
+        </nav>
+        <div class="flex items-center gap-2">
+            <button class="p-2 rounded-xl hover:bg-zinc-800 text-zinc-400 hover:text-zinc-200">
+                <svg class="w-5 h-5 text-zinc-300" viewBox="0 0 24 24" fill="currentColor"><path d="M12,7A5,5 0 0,1 17,12A5,5 0 0,1 12,17A5,5 0 0,1 7,12A5,5 0 0,1 12,7M12,9A3,3 0 0,0 9,12A3,3 0 0,0 12,15A3,3 0 0,0 15,12A3,3 0 0,0 12,9M12,2L14.39,5.42C13.65,5.15 12.84,5 12,5C11.16,5 10.35,5.15 9.61,5.42L12,2M3.34,7L7.5,6.65C6.9,7.16 6.36,7.78 5.94,8.5C5.5,9.24 5.25,10 5.11,10.79L3.34,7M3.36,17L5.12,13.23C5.26,14 5.53,14.78 5.95,15.5C6.37,16.24 6.91,16.86 7.5,17.37L3.36,17M20.65,7L18.88,10.8C18.74,10 18.47,9.23 18.05,8.5C17.63,7.78 17.1,7.15 16.5,6.64L20.65,7M20.64,17L16.5,17.36C17.09,16.85 17.62,16.22 18.04,15.5C18.46,14.77 18.73,14 18.87,13.21L20.64,17M12,22L9.59,18.56C10.33,18.83 11.14,19 12,19C12.82,19 13.63,18.83 14.37,18.56L12,22Z"/></svg>
+            </button>
+            <button class="px-4 py-2 text-xs font-bold uppercase tracking-tight text-zinc-400 border border-zinc-700 rounded-xl hover:text-zinc-200 hover:bg-zinc-800 transition-colors">Sair</button>
+        </div>
+    </header>
+
+    <main class="flex-1 px-4">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
+            <aside class="lg:col-span-3 order-2 lg:order-1">
+                <div class="flex flex-col gap-5 py-4">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-[10px] font-bold uppercase tracking-widest text-zinc-500">Sugestões para você</h3>
+                    </div>
+                    <div class="flex flex-row justify-between items-center group">
+                        <a href="#" class="flex items-center gap-3">
+                            <div class="w-9 h-9 rounded-full bg-zinc-800 flex items-center justify-center mr-3">
+                                <svg class="w-4 h-4 text-zinc-400" viewBox="0 0 24 24" fill="none"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" fill="currentColor"/></svg>
+                            </div>
+                            <div><h4 class="text-sm font-bold text-zinc-100">usuario_exemplo</h4></div>
+                        </a>
+                        <button class="bg-zinc-900 text-white px-6 py-2 rounded-lg font-bold text-[10px] uppercase tracking-tighter active:scale-95">Seguir</button>
+                    </div>
+                </div>
+            </aside>
+
+            <main class="lg:col-span-6 order-1 lg:order-2">
+                <div class="max-w-sm mx-auto space-y-8 pb-12 gap-4">
+                    <article class="w-full mb-8 bg-zinc-950 rounded-2xl p-4 shadow-sm border border-zinc-800">
+                        <div class="flex items-center justify-between px-5 mb-3">
+                            <div class="flex items-center">
+                                <a href="#" class="flex items-center">
+                                    <div class="w-10 h-10 rounded-full bg-zinc-800 flex items-center justify-center">
+                                        <svg class="w-5 h-5 text-zinc-400" viewBox="0 0 24 24" fill="none"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" fill="currentColor"/></svg>
+                                    </div>
+                                    <div class="ml-3">
+                                        <p class="text-zinc-100 font-bold text-lg">usuario_exemplo</p>
+                                    </div>
+                                </a>
+                                <p class="ml-3 text-zinc-400 text-xs">2 horas atrás</p>
+                            </div>
+                            <button class="bg-zinc-900 text-white px-6 py-2 rounded-lg text-sm font-bold active:scale-95">Seguir</button>
+                        </div>
+                        <div class="w-full aspect-square bg-zinc-800 rounded-xl overflow-hidden">
+                            <img src="https://via.placeholder.com/400" alt="Post" class="w-full h-full object-cover">
+                        </div>
+                        <div class="flex items-center justify-between mt-3 px-2">
+                            <div class="mt-2">
+                                <p class="text-zinc-300 leading-5"><span class="font-bold text-zinc-100">usuario_exemplo</span> <span class="text-zinc-500">Esta é uma postagem de exemplo no feed do GOSKI.</span></p>
+                            </div>
+                            <div class="flex items-center gap-1">
+                                <button class="flex items-center gap-2 pr-3 py-2 rounded-xl active:bg-zinc-800">
+                                    <svg class="w-6 h-6 text-zinc-300" viewBox="0 0 24 24" fill="none"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" stroke="currentColor" stroke-width="2"/></svg>
+                                    <span class="text-sm font-bold text-zinc-300">42</span>
+                                </button>
+                                <button class="flex items-center gap-2 pr-3 py-2 rounded-xl active:bg-zinc-800">
+                                    <svg class="w-6 h-6 text-zinc-300" viewBox="0 0 24 24" fill="none"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H5.17L4 17.17V4h16v12z" fill="currentColor"/></svg>
+                                    <span class="text-sm font-bold text-zinc-300">12</span>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </main>
+
+            <aside class="lg:col-span-3 order-3 lg:order-3">
+                <div class="bg-zinc-950 rounded-2xl p-6 shadow-sm border border-zinc-800">
+                    <div class="flex items-center justify-between mb-6">
+                        <a href="#" class="flex items-center gap-3">
+                            <div class="w-12 h-12 rounded-full bg-zinc-800 flex items-center justify-center">
+                                <svg class="w-6 h-6 text-zinc-200" viewBox="0 0 24 24" fill="none"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" fill="currentColor"/></svg>
+                            </div>
+                            <div><h2 class="text-lg font-bold text-zinc-100">usuario_exemplo</h2></div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4 py-4 border-y border-zinc-800">
+                            <div class="text-center border-r border-zinc-800">
+                                <p class="text-xs font-bold text-zinc-500 uppercase tracking-widest mb-1">Seguidores</p>
+                                <h4 class="text-xl font-bold text-zinc-100">1.2K</h4>
+                            </div>
+                            <div class="text-center">
+                                <p class="text-xs font-bold text-zinc-500 uppercase tracking-widest mb-1">Seguindo</p>
+                                <h4 class="text-xl font-bold text-zinc-100">850</h4>
+                            </div>
+                        </div>
+                        <div class="mt-6">
+                            <h4 class="text-[10px] font-bold text-zinc-500 uppercase tracking-widest mb-4">Últimas publicações</h4>
+                            <div class="grid grid-cols-3 gap-2">
+                                <div class="aspect-square bg-zinc-800 rounded-xl"></div>
+                                <div class="aspect-square bg-zinc-800 rounded-xl"></div>
+                                <div class="aspect-square bg-zinc-800 rounded-xl"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </main>
+</body>
+</html>

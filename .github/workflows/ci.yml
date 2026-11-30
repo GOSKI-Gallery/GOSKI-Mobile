@@ -22,16 +22,21 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-          cache: yarn
+          cache: npm
 
-      - run: yarn install --frozen-lockfile
+      - run: npm ci
 
       - run: npx tsc --noEmit
 
-      - run: yarn test --coverage
+      - run: npm test --coverage
 
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: coverage
           path: coverage/
+
+  # Visual tests are configured in playwright.config.ts and tests/visual/.
+  # To run locally: BASE_URL=http://localhost:8080 npx playwright test tests/visual/
+  # Baselines must be generated manually with --update-snapshots before CI can pass.
+  # visual-tests job is disabled until baselines are committed.
