@@ -48,7 +48,7 @@ function PostGridItem({ item }: { item: any }) {
   return (
     <View style={{ width: width / 3, height: width / 3 }}>
       {error ? (
-        <View style={{ flex: 1, margin: 1, backgroundColor: isDark ? "#27272a" : "#e4e4e7", borderRadius: 12 }} />
+        <View style={{ flex: 1, margin: 1, backgroundColor: isDark ? "#18181b" : "#f4f4f5", borderRadius: 12 }} />
       ) : (
         <View style={{ flex: 1, margin: 1, borderRadius: 12, overflow: 'hidden' }}>
           <Image
