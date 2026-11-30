@@ -15,7 +15,7 @@ function applyColorScheme(value: "light" | "dark") {
 export const useThemeStore = create<ThemeState>()(
   persist(
     (set) => ({
-      isDark: colorScheme.get() === "dark",
+      isDark: true,
       toggleTheme: () =>
         set((state) => {
           const newIsDark = !state.isDark;
@@ -28,7 +28,7 @@ export const useThemeStore = create<ThemeState>()(
       storage: createJSONStorage(() => AsyncStorage),
       onRehydrateStorage: () => {
         return (state) => {
-          const isDark = typeof state?.isDark === "boolean" ? state.isDark : false;
+          const isDark = typeof state?.isDark === "boolean" ? state.isDark : true;
           applyColorScheme(isDark ? "dark" : "light");
         };
       },

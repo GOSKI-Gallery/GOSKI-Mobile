@@ -10,8 +10,8 @@ export default function Logo() {
   return (
     <TouchableOpacity onPress={() => router.navigate("/(main)")}>
       <View className="flex flex-row justify-between items-center min-w-screen">
-        <LogoSvg color={isDark ? "#ffffff" : "#18181b"} size={48} />
-        <Text className="font-bold text-3xl dark:text-white">GOSKI</Text>
+        <LogoSvg color={isDark ? "#fafafa" : "#18181b"} size={48} />
+        <Text className="font-bold text-3xl text-zinc-100 dark:text-zinc-100">GOSKI</Text>
       </View>
     </TouchableOpacity>
   );

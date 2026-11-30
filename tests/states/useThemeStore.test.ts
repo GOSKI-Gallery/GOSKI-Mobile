@@ -6,23 +6,23 @@ import { useThemeStore } from '../../states/useThemeStore';
 
 describe('useThemeStore', () => {
   beforeEach(() => {
-    useThemeStore.setState({ isDark: false });
+    useThemeStore.setState({ isDark: true });
   });
 
-  it('starts with light theme', () => {
-    expect(useThemeStore.getState().isDark).toBe(false);
+  it('starts with dark theme by default', () => {
+    expect(useThemeStore.getState().isDark).toBe(true);
   });
 
   it('toggles theme', () => {
     const { toggleTheme } = useThemeStore.getState();
     toggleTheme();
-    expect(useThemeStore.getState().isDark).toBe(true);
+    expect(useThemeStore.getState().isDark).toBe(false);
   });
 
-  it('toggles back to light', () => {
-    useThemeStore.setState({ isDark: true });
+  it('toggles back to dark', () => {
+    useThemeStore.setState({ isDark: false });
     const { toggleTheme } = useThemeStore.getState();
     toggleTheme();
-    expect(useThemeStore.getState().isDark).toBe(false);
+    expect(useThemeStore.getState().isDark).toBe(true);
   });
 });

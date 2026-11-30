@@ -115,7 +115,7 @@ function RootLayoutNav() {
             screenOptions={{
               headerShown: false,
               contentStyle: {
-                  backgroundColor: isDark ? "#27272a" : "#FAFAFA",
+                  backgroundColor: isDark ? "#09090b" : "#fafafa",
                 flex: 1,
               },
             }}

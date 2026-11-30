@@ -25,8 +25,8 @@ const PrimaryButton: React.FC<PrimaryButtonProps> = ({
   const isSolid = variant === "solid";
 
   const buttonClasses = isSolid
-    ? "bg-zinc-900 dark:bg-zinc-950 border-zinc-900 dark:border-zinc-700"
-    : "bg-transparent border-zinc-900 dark:border-zinc-700";
+    ? "bg-accent border-accent dark:bg-accent dark:border-accent"
+    : "bg-transparent border-zinc-700 dark:border-zinc-400";
 
   const textClasses = isSolid
     ? "text-white"
