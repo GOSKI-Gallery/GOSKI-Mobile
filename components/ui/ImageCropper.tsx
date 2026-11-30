@@ -267,7 +267,7 @@ const ImageCropper: React.FC<ImageCropperProps> = ({
   const borderColor = isDark ? "rgba(255,255,255,0.5)" : "rgba(0,0,0,0.4)";
 
   return (
-    <View className={`flex-1 bg-[#FAFAFA] dark:bg-zinc-800 ${className}`}>
+    <View className={`flex-1 bg-zinc-50 dark:bg-zinc-950 ${className}`}>
       <View
         className="flex-1"
         onLayout={(e) => {

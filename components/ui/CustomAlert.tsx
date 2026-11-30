@@ -27,10 +27,10 @@ export default function CustomAlert() {
       useNativeDriver
     >
       <View
-        className={`rounded-2xl p-6 mx-4 border border-zinc-200 dark:border-zinc-700 ${isDark ? "bg-zinc-950" : "bg-white"}`}
+        className={`rounded-2xl p-6 mx-4 border border-zinc-700 dark:border-zinc-500 ${isDark ? "bg-zinc-950" : "bg-zinc-50"}`}
       >
         <Text
-          className={`text-lg font-bold text-center mb-2 ${isDark ? "text-white" : "text-zinc-900"}`}
+          className={`text-lg font-bold text-center mb-2 ${isDark ? "text-zinc-100" : "text-zinc-900"}`}
         >
           {title}
         </Text>
