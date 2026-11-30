@@ -20,17 +20,17 @@ const StyledTextInput: React.FC<styledTextInputProps> = ({
   const themedIcon =
     icon && React.isValidElement(icon)
       ? React.cloneElement(icon as React.ReactElement<{ color?: string; size?: number }>, {
-          color: isDark ? "#ffffff" : "#18181b",
+          color: isDark ? "#fafafa" : "#18181b",
           size: 20,
         })
       : icon;
 
   return (
-    <View className="flex-row items-center bg-white dark:bg-zinc-900 rounded-xl w-full px-4 h-14 border border-zinc-200 dark:border-zinc-700">
+    <View className="flex-row items-center bg-zinc-950 dark:bg-zinc-950 rounded-xl w-full px-4 h-14 border border-zinc-700 dark:border-zinc-500">
       {themedIcon && <View className="mr-3 opacity-30">{themedIcon}</View>}
       <TextInput
         placeholderTextColor="#a1a1aa"
-        className={`flex-1 text-black dark:text-white font-bold text-center h-full ${className}`}
+        className={`flex-1 text-zinc-100 dark:text-zinc-100 font-bold text-center h-full ${className}`}
         {...props}
       />
 
