@@ -189,7 +189,7 @@ const CreatePostModal = () => {
           behavior={Platform.OS === "ios" ? "padding" : "height"}
         >
           <View
-            className="bg-white dark:bg-zinc-900 rounded-t-[35px] p-6 items-center shadow-2xl border-t border-t-zinc-100 dark:border-t-zinc-700"
+            className="bg-zinc-50 dark:bg-zinc-950 rounded-t-[35px] p-6 items-center shadow-2xl border-t border-t-zinc-100 dark:border-t-zinc-700"
             style={{
               maxHeight: height * 0.9,
             }}
@@ -212,7 +212,7 @@ const CreatePostModal = () => {
               </View>
 
                 <TextInput
-                  className="w-full text-zinc-800 dark:text-white p-4 bg-zinc-50 dark:bg-zinc-800 rounded-2xl mt-6 h-28 border border-zinc-100 dark:border-zinc-700"
+                  className="w-full text-zinc-900 dark:text-zinc-100 p-4 bg-zinc-100 dark:bg-zinc-900 rounded-2xl mt-6 h-28 border border-zinc-200 dark:border-zinc-600"
                   placeholder="Escreva uma legenda..."
                   placeholderTextColor="#a1a1aa"
                   multiline
