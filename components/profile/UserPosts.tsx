@@ -29,7 +29,7 @@ export default function UserPosts({
       keyExtractor={(item) => item.id.toString()}
       ListHeaderComponent={ListHeaderComponent}
       contentContainerStyle={contentContainerStyle}
-      className="bg-white dark:bg-zinc-950"
+      className="bg-white dark:bg-zinc-900"
       refreshControl={
         <RefreshControl
           refreshing={refreshing}

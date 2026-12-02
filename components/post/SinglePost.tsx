@@ -58,7 +58,7 @@ const SinglePost = ({ post }: { post: any }) => {
   };
 
   return (
-    <View className="w-full mb-8 bg-white dark:bg-zinc-950 rounded-2xl p-4 shadow-sm">
+    <View className="w-full mb-8 bg-white dark:bg-zinc-900 rounded-2xl p-4 shadow-sm">
       <View className="flex-row items-center justify-between px-5 mb-3">
         <TouchableOpacity
           className="flex-row items-center"

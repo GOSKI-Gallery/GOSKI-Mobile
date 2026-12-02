@@ -69,7 +69,7 @@ export default function Profile({
   };
 
   const ProfileHeader = () => (
-    <View className='flex justify-center bg-white dark:bg-zinc-950'>
+    <View className='flex justify-center bg-white dark:bg-zinc-900'>
       <View className="px-4">
         <View className="flex-col items-center gap-4 mb-6">
           <View className="w-32 h-32 rounded-full p-1 bg-zinc-200 dark:bg-zinc-700">
