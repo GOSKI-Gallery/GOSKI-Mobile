@@ -39,19 +39,25 @@ module.exports = {
           active: '#4c1e70',
           light: 'rgba(107, 47, 160, 0.1)',
           lighter: 'rgba(107, 47, 160, 0.05)',
+          /* Accent usado como texto no tema escuro: mesma matiz, tom mais claro. */
+          text: '#B08BD9',
+          /* Texto sobre fundo accent: branco nos dois temas. */
+          on: '#ffffff',
         },
-        /* Semantic tokens */
+        /* Semantic tokens — espelham as CSS vars do Web (resources/css/app.css) */
         neutral: {
           body: '#09090b',
-          surface: '#09090b',
-          card: '#09090b',
-          header: '#09090b',
-          input: '#09090b',
+          surface: '#101013',
+          card: '#18181b',
+          header: '#0c0c0f',
+          input: '#18181b',
           overlay: 'rgba(0, 0, 0, 0.8)',
           textPrimary: '#fafafa',
           textSecondary: '#e4e4e7',
           textMuted: '#a1a1aa',
           textInverse: '#09090b',
+          textOnAccent: '#ffffff',
+          accentText: '#B08BD9',
           border: '#27272a',
           borderFocus: '#6B2FA0',
           bgAccent: '#6B2FA0',
