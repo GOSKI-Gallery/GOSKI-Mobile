@@ -257,6 +257,7 @@ const CreatePostModal = () => {
                   onPress={handlePublish}
                   title={"Publicar"}
                   loading={loading}
+                  className="w-full"
                 />
               </ScrollView>
             </View>

@@ -17,7 +17,7 @@ export default function LoginScreen() {
               Acompanhe as
             </Text>
 
-            <View className="flex flex-row justify-center items-baseline">
+            <View className="flex flex-row flex-wrap justify-start items-baseline">
               <GradientText className="text-4xl font-bold">
                 expressões
               </GradientText>

@@ -198,6 +198,7 @@ const EditProfileModal = ({
               onPress={handlePublish}
               title={"Salvar alterações"}
               loading={loading}
+              className="w-full"
             />
           </View>
           </View>
