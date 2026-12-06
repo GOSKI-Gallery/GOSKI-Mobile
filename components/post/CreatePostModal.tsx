@@ -13,6 +13,7 @@ import {
 import Modal from "react-native-modal";
 import uploadPost from "../../services/postService";
 import { getLocationName, ResolvedLocation } from "../../lib/location";
+import { useTheme } from "../../lib/theme";
 import { useAuthStore } from "../../states/useAuthStore";
 import { useAlertStore } from "../../states/useAlertStore";
 import { useModalStore } from "../../states/useModalStore";
@@ -39,6 +40,7 @@ const CreatePostModal = () => {
     useModalStore();
   const { addPostOptimistic } = usePostStore();
   const user = useAuthStore((state) => state.user);
+  const theme = useTheme();
 
   const reset = () => {
     setImage(null);
@@ -189,7 +191,7 @@ const CreatePostModal = () => {
           behavior={Platform.OS === "ios" ? "padding" : "height"}
         >
           <View
-            className="bg-zinc-50 dark:bg-zinc-950 rounded-t-[35px] p-6 items-center shadow-2xl border-t border-t-zinc-100 dark:border-t-zinc-700"
+            className="bg-neutral-surface rounded-t-[35px] p-6 items-center shadow-2xl border-t border-t-zinc-100 dark:border-t-zinc-700"
             style={{
               maxHeight: height * 0.9,
             }}
@@ -200,7 +202,7 @@ const CreatePostModal = () => {
             >
               <View className="w-10 h-1.5 bg-zinc-200 rounded-full mb-6" />
 
-              <Text className="text-zinc-900 dark:text-white text-xl font-bold mb-6">
+              <Text className="text-neutral-textPrimary text-xl font-bold mb-6">
                 Nova Publicação
               </Text>
 
@@ -212,9 +214,9 @@ const CreatePostModal = () => {
               </View>
 
                 <TextInput
-                  className="w-full text-zinc-900 dark:text-zinc-100 p-4 bg-zinc-100 dark:bg-zinc-900 rounded-2xl mt-6 h-28 border border-zinc-200 dark:border-zinc-600"
+                  className="w-full text-neutral-textPrimary p-4 bg-zinc-100 dark:bg-zinc-900 rounded-2xl mt-6 h-28 border border-zinc-200 dark:border-zinc-600"
                   placeholder="Escreva uma legenda..."
-                  placeholderTextColor="#a1a1aa"
+                  placeholderTextColor={theme.textMuted}
                   multiline
                   textAlignVertical="top"
                   value={description}
@@ -233,12 +235,12 @@ const CreatePostModal = () => {
                     ) : locating ? (
                       <Text
                         testID="location-loading"
-                        className="text-sm text-zinc-400"
+                        className="text-sm text-neutral-textMuted"
                       >
                         Obtendo localização...
                       </Text>
                     ) : (
-                      <Text className="text-sm text-zinc-500 dark:text-zinc-400">
+                      <Text className="text-sm text-neutral-textMuted">
                         Adicionar localização
                       </Text>
                     )}
