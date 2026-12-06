@@ -7,8 +7,10 @@
     "android": "expo start --android",
     "ios": "expo start --ios",
     "web": "expo start --web",
+    "build:web": "expo export --platform web --output-dir .playwright-web --clear && node scripts/prepare-web-export.mjs .playwright-web",
     "test": "jest",
-    "test:coverage": "jest --coverage"
+    "test:coverage": "jest --coverage",
+    "test:visual": "playwright test"
   },
   "dependencies": {
     "@expo-google-fonts/krona-one": "^0.4.1",
