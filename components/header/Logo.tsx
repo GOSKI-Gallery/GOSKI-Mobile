@@ -1,17 +1,21 @@
 import { useRouter } from "expo-router";
 import React from "react";
 import { Text, TouchableOpacity, View } from "react-native";
-import { useThemeStore } from "../../states/useThemeStore";
+import { useTheme } from "../../lib/theme";
 import { LogoSvg } from "../ui/Icons";
 
 export default function Logo() {
   const router = useRouter();
-  const isDark = useThemeStore((s) => s.isDark);
+  const theme = useTheme();
   return (
-    <TouchableOpacity onPress={() => router.navigate("/(main)")}>
+    <TouchableOpacity
+      onPress={() => router.navigate("/(main)")}
+      accessibilityRole="button"
+      accessibilityLabel="GOSKI — início"
+    >
       <View className="flex flex-row justify-between items-center min-w-screen">
-        <LogoSvg color={isDark ? "#fafafa" : "#18181b"} size={48} />
-        <Text className="font-bold text-3xl text-zinc-100 dark:text-zinc-100">GOSKI</Text>
+        <LogoSvg color={theme.textPrimary} size={48} />
+        <Text className="font-bold text-3xl text-neutral-textPrimary">GOSKI</Text>
       </View>
     </TouchableOpacity>
   );

@@ -5,6 +5,7 @@ import {
   TouchableWithoutFeedback,
   View,
 } from "react-native";
+import { useThemeShadow } from "../../../lib/theme";
 
 interface DropdownMenuProps {
   visible: boolean;
@@ -43,6 +44,7 @@ const menuDropDown: React.FC<DropdownMenuProps> = ({
 }) => {
   const triggerRef = useRef<View>(null);
   const [position, setPosition] = useState({ x: 0, y: 0, width: 0 });
+  const shadow = useThemeShadow("dropdown");
 
   useEffect(() => {
     if (triggerRef.current && visible) {
@@ -78,14 +80,15 @@ const menuDropDown: React.FC<DropdownMenuProps> = ({
                   top: position.y,
                   left: position.x,
                   width: dropdownWidth,
+                  ...shadow,
                 }}
-                className="bg-zinc-100 dark:bg-zinc-900 rounded-md p-2 shadow-lg shadow-black"
+                className="bg-neutral-surface rounded-md p-2 border border-neutral-border"
               >
                 {childrenArray.map((child, index) => (
                   <React.Fragment key={index}>
                     {child}
                     {index < childrenArray.length - 1 && (
-                      <View className="border-b border-zinc-300 dark:border-zinc-700 mx-2" />
+                      <View className="border-b border-neutral-border mx-2" />
                     )}
                   </React.Fragment>
                 ))}

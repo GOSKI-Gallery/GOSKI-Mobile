@@ -267,7 +267,7 @@ const ImageCropper: React.FC<ImageCropperProps> = ({
   const borderColor = isDark ? "rgba(255,255,255,0.5)" : "rgba(0,0,0,0.4)";
 
   return (
-    <View className={`flex-1 bg-zinc-50 dark:bg-zinc-950 ${className}`}>
+    <View className={`flex-1 bg-neutral-surface ${className}`}>
       <View
         className="flex-1"
         onLayout={(e) => {
@@ -367,20 +367,24 @@ const ImageCropper: React.FC<ImageCropperProps> = ({
           >
             <TouchableOpacity
               onPress={onCancel}
+              accessibilityRole="button"
+              accessibilityLabel="Cancelar"
               className="px-5 py-2.5 rounded-xl bg-zinc-200 dark:bg-zinc-700"
               activeOpacity={0.8}
             >
-              <Text className="text-zinc-800 dark:text-white font-bold text-base">
+              <Text className="text-neutral-textPrimary font-bold text-base">
                 Cancelar
               </Text>
             </TouchableOpacity>
             <TouchableOpacity
               onPress={handleCrop}
               disabled={cropping || !normalized}
-              className="px-5 py-2.5 rounded-xl bg-zinc-900 dark:bg-zinc-950"
+              accessibilityRole="button"
+              accessibilityLabel="Confirmar recorte"
+              className="px-5 py-2.5 rounded-xl bg-accent"
               activeOpacity={0.8}
             >
-              <Text className="text-white font-bold text-base">
+              <Text className="text-accent-on font-bold text-base">
                 {cropping ? "Processando..." : "Confirmar"}
               </Text>
             </TouchableOpacity>

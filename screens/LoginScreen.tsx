@@ -13,7 +13,7 @@ export default function LoginScreen() {
 
         <View className="flex flex-col justify-center items-start px-6 pt-16 w-full">
           <View className="flex flex-col justify-center items-start pb-6">
-            <Text className="font-bold text-4xl text-start text-zinc-100 dark:text-zinc-100">
+            <Text className="font-bold text-4xl text-start text-neutral-textPrimary">
               Acompanhe as
             </Text>
 
@@ -21,7 +21,7 @@ export default function LoginScreen() {
               <GradientText className="text-4xl font-bold">
                 expressões
               </GradientText>
-              <Text className="font-bold text-4xl mx-1 text-zinc-100 dark:text-zinc-100">
+              <Text className="font-bold text-4xl mx-1 text-neutral-textPrimary">
                 do
               </Text>
               <GradientText className="text-4xl font-bold">mundo.</GradientText>
@@ -29,7 +29,7 @@ export default function LoginScreen() {
           </View>
 
           <View className="flex flex-col justify-center items-start w-full">
-            <Text className="font-bold text-2xl mb-4 text-zinc-100 dark:text-zinc-100">
+            <Text className="font-bold text-2xl mb-4 text-neutral-textPrimary">
               Faça seu login.
             </Text>
             <LoginForm />

@@ -6,6 +6,7 @@ import MenuDropDown, { MenuOption } from "./MenuDropDown";
 import { useRouter } from "expo-router";
 import { useAuthStore } from "../../../states/useAuthStore";
 import { useThemeStore } from "../../../states/useThemeStore";
+import { useTheme } from "../../../lib/theme";
 import { ExitIcon, UserIcon } from "../../ui/Icons";
 
 const Menu = () => {
@@ -14,6 +15,7 @@ const Menu = () => {
   const router = useRouter();
   const { user, signOut } = useAuthStore();
   const { isDark, toggleTheme } = useThemeStore();
+  const theme = useTheme();
 
   const handleProfileNavigation = () => {
     setVisible(false);
@@ -29,7 +31,7 @@ const Menu = () => {
         handleOpen={() => setVisible(true)}
         handleClose={() => setVisible(false)}
         trigger={
-          <View className="h-10 flex-row justify-between items-center">
+          <View className="h-11 flex-row justify-between items-center">
             <View className="w-10 h-10 rounded-full overflow-hidden bg-zinc-100 dark:bg-zinc-800 items-center justify-center">
               {!avatarError && user?.profile_photo_url ? (
                 <Image
@@ -39,10 +41,10 @@ const Menu = () => {
                   className="w-full h-full"
                 />
               ) : (
-                <UserIcon color={isDark ? "#a1a1aa" : "#71717a"} size={20} />
+                <UserIcon color={theme.textMuted} size={20} />
               )}
             </View>
-            <Svg height={20} width={20} viewBox="0 0 20 20" fill={isDark ? "white" : "black"}>
+            <Svg height={20} width={20} viewBox="0 0 20 20" fill={theme.textPrimary}>
               <Path
                 d="M5.22 8.22a.75.75 0 0 1 1.06 0L10 11.94l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 9.28a.75.75 0 0 1 0-1.06Z"
                 clipRule="evenodd"
@@ -54,20 +56,22 @@ const Menu = () => {
       >
         <MenuOption onSelect={handleProfileNavigation}>
           <View className="flex flex-row justify-between items-center w-full">
-            <Text className="text-lg font-bold dark:text-white">Meu perfil</Text>
-            <UserIcon color={isDark ? "#ffffff" : "#18181b"} size={20} />
+            <Text className="text-lg font-bold text-neutral-textPrimary">
+              Meu perfil
+            </Text>
+            <UserIcon color={theme.textPrimary} size={20} />
           </View>
         </MenuOption>
 
         <MenuOption onSelect={() => { setVisible(false); toggleTheme(); }}>
           <View className="flex flex-row justify-between items-center w-full">
-            <Text className="text-lg font-bold dark:text-white">
-              {isDark ? "Modo claro" : "Modo escuro"}
+            <Text className="text-lg font-bold text-neutral-textPrimary">
+              {isDark ? "Tema claro" : "Tema escuro"}
             </Text>
             <MaterialCommunityIcons
               name={isDark ? "weather-sunny" : "weather-night"}
               size={22}
-              color={isDark ? "#fbbf24" : "#18181b"}
+              color={theme.textSecondary}
             />
           </View>
         </MenuOption>

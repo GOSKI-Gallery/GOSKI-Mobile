@@ -14,7 +14,7 @@ import {
 import { timeAgo } from "../../lib/time";
 import { useAuthStore } from "../../states/useAuthStore";
 import { useCommentStore } from "../../states/useCommentStore";
-import { useThemeStore } from "../../states/useThemeStore";
+import { useTheme } from "../../lib/theme";
 import { DeleteIcon, UserIcon } from "../ui/Icons";
 
 interface CommentSectionProps {
@@ -26,7 +26,7 @@ interface CommentSectionProps {
 
 const CommentSection = ({ expanded, postId, postUserId, onClose }: CommentSectionProps) => {
   const { user } = useAuthStore();
-  const isDark = useThemeStore((s) => s.isDark);
+  const theme = useTheme();
   const { comments, fetchComments, addComment, deleteComment } = useCommentStore();
   const [body, setBody] = useState("");
   const [loading, setLoading] = useState(false);
@@ -94,7 +94,7 @@ const CommentSection = ({ expanded, postId, postUserId, onClose }: CommentSectio
     const formatted = timeAgo(createdAt);
     if (!formatted) return null;
     return (
-      <Text className="text-xs text-zinc-400 dark:text-zinc-500 mt-1">
+      <Text className="text-xs text-neutral-textMuted mt-1">
         {formatted}
       </Text>
     );
@@ -107,19 +107,19 @@ const CommentSection = ({ expanded, postId, postUserId, onClose }: CommentSectio
     >
       {hasContent && (
         <View>
-          <View className="border-t border-zinc-200 dark:border-zinc-800 mt-3 pt-3 px-2" />
+          <View className="border-t border-neutral-border mt-3 pt-3 px-2" />
 
           {loading ? (
             <View testID="loading-indicator" className="py-4 items-center">
-              <Text className="text-sm text-zinc-400">Carregando...</Text>
+              <Text className="text-sm text-neutral-textMuted">Carregando...</Text>
             </View>
           ) : error ? (
             <View className="py-4 items-center">
-              <Text className="text-sm text-zinc-400">Erro ao carregar comentários.</Text>
+              <Text className="text-sm text-neutral-textMuted">Erro ao carregar comentários.</Text>
             </View>
           ) : postComments.length === 0 ? (
             <View className="py-8 items-center">
-              <Text className="text-sm text-zinc-500 dark:text-zinc-400">
+              <Text className="text-sm text-neutral-textMuted">
                 Nenhum comentário ainda. Seja o primeiro!
               </Text>
             </View>
@@ -134,7 +134,7 @@ const CommentSection = ({ expanded, postId, postUserId, onClose }: CommentSectio
               {postComments.map((comment) => (
                 <View
                   key={comment.id}
-                  className="py-3 flex-row items-start gap-3 border-b border-zinc-100 dark:border-zinc-800"
+                  className="py-3 flex-row items-start gap-3 border-b border-neutral-border"
                 >
                   <View className="w-8 h-8 rounded-full bg-zinc-200 dark:bg-zinc-700 items-center justify-center overflow-hidden flex-shrink-0">
                     {comment.users.profile_photo_url ? (
@@ -143,16 +143,16 @@ const CommentSection = ({ expanded, postId, postUserId, onClose }: CommentSectio
                         className="w-full h-full"
                       />
                     ) : (
-                      <UserIcon color={isDark ? "#a1a1aa" : "#71717a"} size={32} />
+                      <UserIcon color={theme.textMuted} size={32} />
                     )}
                   </View>
                   <View className="flex-1 min-w-0">
                     <View className="flex-row items-baseline gap-1.5">
-                      <Text className="font-bold text-sm text-zinc-900 dark:text-white">
+                      <Text className="font-bold text-sm text-neutral-textPrimary">
                         {comment.users.username}
                       </Text>
                       <Text
-                        className="text-sm text-zinc-600 dark:text-zinc-400 flex-shrink"
+                        className="text-sm text-neutral-textMuted flex-shrink"
                         numberOfLines={3}
                       >
                         {comment.body}
@@ -167,7 +167,7 @@ const CommentSection = ({ expanded, postId, postUserId, onClose }: CommentSectio
                       disabled={deletingId === comment.id}
                       className="p-1 flex-shrink-0"
                     >
-                      <DeleteIcon color={isDark ? "#a1a1aa" : "#71717a"} size={16} />
+                      <DeleteIcon color={theme.textMuted} size={16} />
                     </TouchableOpacity>
                   )}
                 </View>
@@ -178,20 +178,21 @@ const CommentSection = ({ expanded, postId, postUserId, onClose }: CommentSectio
           <KeyboardAvoidingView
             behavior={Platform.OS === "ios" ? "padding" : undefined}
           >
-            <View className="flex-row items-center gap-2 px-2 py-3 border-t border-zinc-200 dark:border-zinc-800">
+            <View className="flex-row items-center gap-2 px-2 py-3 border-t border-neutral-border">
               <View className="w-8 h-8 rounded-full bg-zinc-200 dark:bg-zinc-700 items-center justify-center overflow-hidden flex-shrink-0">
                 {user?.profile_photo_url ? (
                   <Image source={{ uri: user.profile_photo_url }} className="w-full h-full" />
                 ) : (
-                  <UserIcon color={isDark ? "#a1a1aa" : "#71717a"} size={32} />
+                  <UserIcon color={theme.textMuted} size={32} />
                 )}
               </View>
               <TextInput
                 ref={inputRef}
                 testID="comment-input"
-                className="flex-1 bg-zinc-100 dark:bg-zinc-800 rounded-lg px-3 py-2 text-sm text-zinc-900 dark:text-white"
+                accessibilityLabel="Escreva um comentário"
+                className="flex-1 bg-zinc-100 dark:bg-zinc-800 rounded-lg px-3 py-2 text-sm text-neutral-textPrimary"
                 placeholder="Escreva um comentário..."
-                placeholderTextColor={isDark ? "#a1a1aa" : "#a1a1aa"}
+                placeholderTextColor={theme.textMuted}
                 value={body}
                 onChangeText={setBody}
                 multiline={false}
@@ -201,9 +202,11 @@ const CommentSection = ({ expanded, postId, postUserId, onClose }: CommentSectio
                 testID="send-comment"
                 onPress={handleSend}
                 disabled={!body.trim() || sending}
-                className="px-4 py-2 bg-zinc-900 dark:bg-white rounded-lg disabled:opacity-50"
+                accessibilityRole="button"
+                accessibilityLabel="Enviar comentário"
+                className="px-4 py-2 min-h-11 justify-center bg-accent rounded-lg disabled:opacity-50 active:bg-accent-active"
               >
-                <Text className="text-sm font-bold text-white dark:text-zinc-900">Enviar</Text>
+                <Text className="text-sm font-bold text-accent-on">Enviar</Text>
               </TouchableOpacity>
             </View>
           </KeyboardAvoidingView>

@@ -2,7 +2,7 @@ import React from "react";
 import { RefreshControl, ScrollView } from "react-native";
 import PostSkeleton from "../ui/PostSkeleton";
 import SinglePost from "./SinglePost";
-import { useThemeStore } from "../../states/useThemeStore";
+import { useTheme } from "../../lib/theme";
 
 export default function PostCard({
   isLoading,
@@ -15,14 +15,14 @@ export default function PostCard({
   posts: any[];
   onRefresh: () => void;
 }) {
-  const isDark = useThemeStore((s) => s.isDark);
+  const theme = useTheme();
 
   const refreshControl = (
     <RefreshControl
       refreshing={refreshing}
       onRefresh={onRefresh}
-      tintColor={isDark ? "#a1a1aa" : "#18181b"}
-      colors={[isDark ? "#a1a1aa" : "#18181b"]}
+      tintColor={theme.textMuted}
+      colors={[theme.textMuted]}
     />
   );
 
