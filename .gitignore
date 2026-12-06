@@ -55,7 +55,8 @@ blob-report/
 .vscode/
 
 # lockfiles
-package-lock.json
+# npm é o package manager oficial do projeto (ver .github/workflows/ci.yml e cd.yml);
+# o package-lock.json é versionado.
 
 # plans
 .opencode/plans/
