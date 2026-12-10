@@ -1,6 +1,6 @@
 import { View, FlatList, Image, Dimensions, RefreshControl, StyleProp, ViewStyle } from "react-native";
 import React, { useState } from "react";
-import { useThemeStore } from "../../states/useThemeStore";
+import { useTheme } from "../../lib/theme";
 
 const { width } = Dimensions.get("window");
 
@@ -17,7 +17,7 @@ export default function UserPosts({
   ListHeaderComponent?: React.ReactElement;
   contentContainerStyle?: StyleProp<ViewStyle>;
 }) {
-  const isDark = useThemeStore((s) => s.isDark);
+  const theme = useTheme();
 
   return (
     <FlatList
@@ -29,13 +29,13 @@ export default function UserPosts({
       keyExtractor={(item) => item.id.toString()}
       ListHeaderComponent={ListHeaderComponent}
       contentContainerStyle={contentContainerStyle}
-      className="bg-white dark:bg-zinc-900"
+      className="bg-neutral-card"
       refreshControl={
         <RefreshControl
           refreshing={refreshing}
           onRefresh={onRefresh}
-          tintColor={isDark ? "#a1a1aa" : "#18181b"}
-          colors={[isDark ? "#a1a1aa" : "#18181b"]}
+          tintColor={theme.textMuted}
+          colors={[theme.textMuted]}
         />
       }
     />
@@ -44,11 +44,13 @@ export default function UserPosts({
 
 function PostGridItem({ item }: { item: any }) {
   const [error, setError] = useState(false);
-  const isDark = useThemeStore((s) => s.isDark);
   return (
     <View style={{ width: width / 3, height: width / 3 }}>
       {error ? (
-        <View style={{ flex: 1, margin: 1, backgroundColor: isDark ? "#18181b" : "#f4f4f5", borderRadius: 12 }} />
+        <View
+          style={{ flex: 1, margin: 1, borderRadius: 12 }}
+          className="bg-zinc-100 dark:bg-zinc-900"
+        />
       ) : (
         <View style={{ flex: 1, margin: 1, borderRadius: 12, overflow: 'hidden' }}>
           <Image

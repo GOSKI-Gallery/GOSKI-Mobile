@@ -150,12 +150,12 @@ const EditProfileModal = ({
           style={{ justifyContent: "flex-end" }}
         >
           <View
-            className="bg-zinc-50 dark:bg-zinc-950 rounded-t-[35px] p-6 shadow-2xl space-y-6"
+            className="bg-neutral-surface rounded-t-[35px] p-6 shadow-2xl space-y-6"
             style={{ height: height * 0.85 }}
           >
           <View className="items-center">
             <View className="w-10 h-1.5 bg-zinc-200 rounded-full" />
-            <Text className="text-zinc-900 dark:text-white text-xl font-bold mt-6">
+            <Text className="text-neutral-textPrimary text-xl font-bold mt-6">
               Editar perfil
             </Text>
           </View>
@@ -198,6 +198,7 @@ const EditProfileModal = ({
               onPress={handlePublish}
               title={"Salvar alterações"}
               loading={loading}
+              className="w-full"
             />
           </View>
           </View>

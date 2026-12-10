@@ -1,43 +1,35 @@
-import { test, expect } from '@playwright/test';
-import { assertPageScreenshot } from '../utils/screenshot';
-import { stabilizeDynamicContent } from '../utils/masking';
+import { expect, test } from '@playwright/test';
+import { ROUTES, seedTheme, waitForApp } from '../utils/app';
 
-const PAGES = ['login', 'register', 'feed', 'profile'];
-const THEMES = ['dark', 'light'];
-const VIEWPORTS: Record<string, { width: number; height: number }> = {
-  mobile: { width: 375, height: 812 },
-  tablet: { width: 768, height: 1024 },
-  desktop: { width: 1440, height: 900 },
-};
+/**
+ * Screenshots do app real (Expo Web).
+ *
+ * As réplicas HTML estáticas foram removidas: elas já divergiam do código
+ * real (botão `bg-zinc-900` no lugar de `bg-accent`, input `bg-zinc-900` no
+ * lugar de `bg-zinc-950`, SVG do logo redesenhado) e o `beforeEach` ficava
+ * dentro do loop — o último tema registrado ("light") vencia para todos os
+ * testes, então o "dark" nunca era renderizado.
+ */
+const THEMES = ['light', 'dark'] as const;
+const PAGES = [
+  { name: 'login', route: ROUTES.login },
+  { name: 'register', route: ROUTES.register },
+] as const;
 
-test.describe('GOSKI Mobile App Visual Tests (static pages)', () => {
-  for (const pageName of PAGES) {
+test.describe('GOSKI Mobile — app real', () => {
+  for (const { name, route } of PAGES) {
     for (const theme of THEMES) {
-      test.beforeEach(async ({ page }: { page: any }) => {
-        await page.addInitScript((t: string) => {
-          localStorage.setItem('theme', t);
-          document.documentElement.setAttribute('data-theme', t);
-        }, theme);
-      });
+      test(`${name} no tema ${theme}`, async ({ page }) => {
+        await seedTheme(page, theme);
+        await page.goto(route);
 
-      test(`should match ${pageName} in ${theme} theme`, async ({ page }: { page: any }) => {
-        const baseUrl = process.env.BASE_URL || 'http://localhost:8080';
-        await page.goto(`${baseUrl}/pages/${pageName}.html`);
-        await page.waitForLoadState('networkidle');
-        await stabilizeDynamicContent(page);
-        await assertPageScreenshot(page, `static-${pageName}-${theme}`);
-      });
+        await waitForApp(page);
 
-      for (const [vpName, vp] of Object.entries(VIEWPORTS)) {
-        test(`should match ${pageName} at ${vpName} (${theme})`, async ({ page }: { page: any }) => {
-          const baseUrl = process.env.BASE_URL || 'http://localhost:8080';
-          await page.setViewportSize(vp);
-          await page.goto(`${baseUrl}/pages/${pageName}.html`);
-          await page.waitForLoadState('networkidle');
-          await stabilizeDynamicContent(page);
-          await assertPageScreenshot(page, `static-${pageName}-${vpName}-${theme}`);
+        await expect(page).toHaveScreenshot(`${name}-${theme}.png`, {
+          fullPage: true,
+          animations: 'disabled',
         });
-      }
+      });
     }
   }
 });

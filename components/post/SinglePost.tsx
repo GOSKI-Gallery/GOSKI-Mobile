@@ -1,7 +1,7 @@
 import React, { useRef, useState } from "react";
 import { Animated, Image, Text, TouchableOpacity, View } from "react-native";
 import { useAuthStore } from "../../states/useAuthStore";
-import { useThemeStore } from "../../states/useThemeStore";
+import { useTheme } from "../../lib/theme";
 import { timeAgo } from "../../lib/time";
 import { useRouter } from "expo-router";
 import { useLikeStore } from "../../states/useLikeStore";
@@ -17,7 +17,7 @@ const SinglePost = ({ post }: { post: any }) => {
   const [showLocationMap, setShowLocationMap] = useState(false);
   const commentScale = useRef(new Animated.Value(1)).current;
   const user = useAuthStore((state) => state.user);
-  const isDark = useThemeStore((s) => s.isDark);
+  const theme = useTheme();
   const currentUserId = user?.id;
   const router = useRouter();
 
@@ -58,13 +58,13 @@ const SinglePost = ({ post }: { post: any }) => {
   };
 
   return (
-    <View className="w-full mb-8 bg-white dark:bg-zinc-900 rounded-2xl p-4 shadow-sm">
+    <View className="w-full mb-8 bg-neutral-card rounded-2xl p-4 shadow-sm">
       <View className="flex-row items-center justify-between px-5 mb-3">
         <TouchableOpacity
           className="flex-row items-center"
           onPress={handleProfileNavigation}
         >
-          <View className="w-10 h-10 rounded-full overflow-hidden border border-zinc-200 dark:border-zinc-700 bg-zinc-100 dark:bg-zinc-800 items-center justify-center">
+          <View className="w-10 h-10 rounded-full overflow-hidden border border-neutral-border bg-zinc-100 dark:bg-zinc-800 items-center justify-center">
             {!profileError && post.users?.profile_photo_url ? (
               <Image
                 source={{ uri: post.users.profile_photo_url }}
@@ -72,22 +72,27 @@ const SinglePost = ({ post }: { post: any }) => {
                 className="w-full h-full"
               />
             ) : (
-              <UserIcon color={isDark ? "#a1a1aa" : "#71717a"} size={20} />
+              <UserIcon color={theme.textMuted} size={20} />
             )}
           </View>
           <View>
-            <Text className="text-zinc-900 dark:text-white font-bold ml-3 text-lg">
+            <Text className="text-neutral-textPrimary font-bold ml-3 text-lg">
               {post.users?.username || "Usuário"}
             </Text>
-              <Text className="text-zinc-400 dark:text-zinc-500 text-xs ml-3">
+              <Text className="text-neutral-textMuted text-xs ml-3">
               {timeAgo(post.created_at)}
             </Text>
           </View>
         </TouchableOpacity>
 
         {!isOwnPost && (
-          <TouchableOpacity onPress={handleFollowToggle} className="px-6 py-2 bg-zinc-900 rounded-lg">
-            <Text className="text-sm font-bold text-white">
+          <TouchableOpacity
+            onPress={handleFollowToggle}
+            accessibilityRole="button"
+            accessibilityLabel={isFollowing ? "Deixar de seguir" : "Seguir"}
+            className="px-6 py-2 min-h-11 justify-center bg-accent rounded-lg active:bg-accent-active"
+          >
+            <Text className="text-sm font-bold text-accent-on">
               {isFollowing ? 'Seguindo' : 'Seguir'}
             </Text>
           </TouchableOpacity>
@@ -109,9 +114,9 @@ const SinglePost = ({ post }: { post: any }) => {
 
       <View className="flex-row justify-between items-center mt-3 px-2">
         <View className="mt-2">
-          <Text className="text-zinc-800 dark:text-zinc-300 leading-5">
+          <Text className="text-neutral-textSecondary leading-5">
             <Text className="font-bold">{post.users?.username} </Text>
-            <Text className="text-zinc-500 dark:text-zinc-400">{post.description}</Text>
+            <Text className="text-neutral-textMuted">{post.description}</Text>
           </Text>
           {post.latitude != null &&
             post.longitude != null &&
@@ -136,12 +141,12 @@ const SinglePost = ({ post }: { post: any }) => {
             testID="like-button"
           >
             <LikeIcon
-              color={isLiked ? "#dc2626" : (isDark ? "#d4d4d8" : "#18181b")}
+              color={isLiked ? "#dc2626" : theme.textPrimary}
               filled={isLiked}
               size={24}
             />
             <Text
-              className={`text-sm font-black text-zinc-700 dark:text-zinc-300 transition-all ${isLiked ? 'text-red-600' : ''}`}>
+              className={`text-sm font-black text-neutral-textSecondary transition-all ${isLiked ? 'text-red-600' : ''}`}>
               {likeCount}
             </Text>
           </TouchableOpacity>
@@ -152,10 +157,10 @@ const SinglePost = ({ post }: { post: any }) => {
               testID="comment-button"
             >
               <CommentIcon
-                color={isDark ? "#d4d4d8" : "#18181b"}
+                color={theme.textPrimary}
                 size={24}
               />
-              <Text className="text-sm font-black text-zinc-700 dark:text-zinc-300">
+              <Text className="text-sm font-black text-neutral-textSecondary">
                 {commentCount}
               </Text>
             </TouchableOpacity>

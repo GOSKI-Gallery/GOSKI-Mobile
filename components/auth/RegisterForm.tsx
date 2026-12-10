@@ -115,7 +115,7 @@ export default function RegisterForm() {
   return (
     <View className="pt-4 gap-3 w-full items-center px-4">
       <View className="w-full">
-        <Text className="text-xs font-bold uppercase tracking-tighter text-zinc-500 dark:text-zinc-400 mb-1">
+        <Text className="text-xs font-bold uppercase tracking-tighter text-neutral-textMuted mb-1">
           Username
         </Text>
         <StyledTextInput
@@ -131,7 +131,7 @@ export default function RegisterForm() {
       </View>
 
       <View className="w-full">
-        <Text className="text-xs font-bold uppercase tracking-tighter text-zinc-500 dark:text-zinc-400 mb-1">
+        <Text className="text-xs font-bold uppercase tracking-tighter text-neutral-textMuted mb-1">
           E-mail
         </Text>
         <StyledTextInput
@@ -149,7 +149,7 @@ export default function RegisterForm() {
       </View>
 
       <View className="w-full">
-        <Text className="text-xs font-bold uppercase tracking-tighter text-zinc-500 dark:text-zinc-400 mb-1">
+        <Text className="text-xs font-bold uppercase tracking-tighter text-neutral-textMuted mb-1">
           Senha
         </Text>
         <StyledTextInput
@@ -166,7 +166,7 @@ export default function RegisterForm() {
       </View>
 
       <View className="w-full">
-        <Text className="text-xs font-bold uppercase tracking-tighter text-zinc-500 dark:text-zinc-400 mb-1">
+        <Text className="text-xs font-bold uppercase tracking-tighter text-neutral-textMuted mb-1">
           Confirmar senha
         </Text>
         <StyledTextInput

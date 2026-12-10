@@ -13,14 +13,14 @@ export default function RegisterScreen() {
 
         <View className="flex flex-col justify-center items-start px-6 pt-16 w-full">
           <View className="flex flex-col justify-center items-start pb-6">
-            <Text className="font-bold text-4xl text-start text-zinc-100 dark:text-zinc-100">
+            <Text className="font-bold text-4xl text-start text-neutral-textPrimary">
               Crie sua conta e se
             </Text>
             <GradientText className="text-4xl font-bold">expresse.</GradientText>
           </View>
 
           <View className="flex flex-col justify-center items-start w-full">
-            <Text className="font-bold text-2xl mb-4 text-zinc-100 dark:text-zinc-100">
+            <Text className="font-bold text-2xl mb-4 text-neutral-textPrimary">
               Crie sua conta.
             </Text>
             <RegisterForm />

@@ -58,4 +58,23 @@ describe('PrimaryButton', () => {
     );
     expect(getByText('Entrar')).toBeTruthy();
   });
+
+  it('applies the text color on the label, not only on the container', () => {
+    // O React Native não herda `color` de um View para o Text filho: sem a
+    // cor no rótulo ele sai preto sobre o fundo accent (contraste 2.5:1).
+    const { getByText } = render(<PrimaryButton title="Entrar" />);
+    expect(getByText('Entrar').props.className).toContain('text-accent-on');
+  });
+
+  it.each([
+    ['secondary', 'text-neutral-textPrimary'],
+    ['danger', 'text-red-600'],
+    ['ghost', 'text-neutral-textSecondary'],
+    ['outline', 'text-neutral-textPrimary'],
+  ] as const)('applies the %s variant text color on the label', (variant, expected) => {
+    const { getByText } = render(
+      <PrimaryButton title="Entrar" variant={variant} />
+    );
+    expect(getByText('Entrar').props.className).toContain(expected);
+  });
 });

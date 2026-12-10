@@ -33,21 +33,24 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # npm é o package manager oficial do projeto: o CI já usava `npm ci` e o
+      # `package-lock.json` é versionado. O `yarn.lock` foi removido para não
+      # haver dois lockfiles divergindo.
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: yarn
+          cache: npm
 
       - uses: expo/expo-github-action@v8
         with:
           eas-version: latest
           token: ${{ secrets.EXPO_TOKEN }}
 
-      - run: yarn install --frozen-lockfile
+      - run: npm ci
 
       - run: npx tsc --noEmit
 
-      - run: yarn test
+      - run: npm test
 
       - name: EAS Android build
         run: |
