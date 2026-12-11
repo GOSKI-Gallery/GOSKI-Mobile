@@ -44,9 +44,9 @@ const LocationMapModal = ({
       hideModalContentWhileAnimating
     >
       <View className="flex-1 justify-center px-6">
-        <View className="bg-white dark:bg-zinc-900 rounded-2xl overflow-hidden shadow-2xl">
-          <View className="flex-row items-center justify-between px-5 py-4 border-b border-zinc-100 dark:border-zinc-800">
-            <Text className="text-zinc-900 dark:text-white text-lg font-bold">
+        <View className="bg-neutral-card rounded-2xl overflow-hidden shadow-2xl">
+          <View className="flex-row items-center justify-between px-5 py-4 border-b border-neutral-border">
+            <Text className="text-neutral-textPrimary text-lg font-bold">
               Localização
             </Text>
             <TouchableOpacity onPress={onClose} testID="close-location-map">
@@ -90,7 +90,7 @@ const LocationMapModal = ({
               <PinIcon color="#2563eb" size={36} />
             </View>
             <Text
-              className="absolute bottom-1 left-1 bg-white/70 dark:bg-zinc-900/70 px-1 rounded text-[10px] text-zinc-500 dark:text-zinc-400"
+              className="absolute bottom-1 left-1 bg-white dark:bg-zinc-900 px-1 rounded text-[10px] text-neutral-textMuted"
               testID="map-attribution"
               pointerEvents="none"
             >
@@ -100,7 +100,7 @@ const LocationMapModal = ({
 
           <View className="px-5 py-4 flex-row items-center gap-2">
             <PinIcon color="#2563eb" size={18} />
-            <Text className="text-sm text-zinc-700 dark:text-zinc-300 flex-shrink">
+            <Text className="text-sm text-neutral-textSecondary flex-shrink">
               {locationName || "Localização exata"}
             </Text>
           </View>

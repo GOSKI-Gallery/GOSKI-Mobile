@@ -1,6 +1,6 @@
 import React from "react";
 import { View, Text, ActivityIndicator } from "react-native";
-import { useThemeStore } from "../../states/useThemeStore";
+import { useTheme } from "../../lib/theme";
 import { LogoSvg } from "./Icons";
 
 interface SplashScreenProps {
@@ -8,21 +8,18 @@ interface SplashScreenProps {
 }
 
 export default function SplashScreen({ loading = false }: SplashScreenProps) {
-  const isDark = useThemeStore((s) => s.isDark);
+  const theme = useTheme();
 
   return (
-    <View className="flex-1 items-center justify-center bg-zinc-50 dark:bg-zinc-950">
-      <LogoSvg color={isDark ? "#fafafa" : "#18181b"} size={48} />
+    <View className="flex-1 items-center justify-center bg-neutral-body">
+      <LogoSvg color={theme.textPrimary} size={48} />
 
-      <Text className="text-3xl text-zinc-900 dark:text-zinc-100 mb-8">
+      <Text className="text-3xl text-neutral-textPrimary mb-8">
         GOSKI
       </Text>
 
       {loading && (
-        <ActivityIndicator
-          size="large"
-          color={isDark ? "#a1a1aa" : "#18181b"}
-        />
+        <ActivityIndicator size="large" color={theme.textMuted} />
       )}
     </View>
   );

@@ -46,7 +46,7 @@ const SourcePickerSheet: React.FC<SourcePickerSheetProps> = ({
             className="py-4 items-center rounded-2xl bg-zinc-100 dark:bg-zinc-800 mb-3"
             activeOpacity={0.8}
           >
-            <Text className="text-zinc-900 dark:text-white font-semibold text-base">
+            <Text className="text-neutral-textPrimary font-semibold text-base">
               {option.label}
             </Text>
           </TouchableOpacity>
@@ -57,7 +57,7 @@ const SourcePickerSheet: React.FC<SourcePickerSheetProps> = ({
           className="py-4 items-center rounded-2xl bg-zinc-200 dark:bg-zinc-800"
           activeOpacity={0.8}
         >
-          <Text className="text-zinc-500 dark:text-zinc-400 font-semibold text-base">
+          <Text className="text-neutral-textMuted font-semibold text-base">
             {cancelLabel}
           </Text>
         </TouchableOpacity>

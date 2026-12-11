@@ -3,7 +3,7 @@ import { View } from "react-native";
 
 export default function PostSkeleton() {
   return (
-    <View className="w-full mb-8 animate-pulse gap-5 bg-zinc-50 dark:bg-zinc-950 rounded-2xl p-4 shadow-sm">
+    <View className="w-full mb-8 animate-pulse gap-5 bg-neutral-card rounded-2xl p-4 border border-neutral-borderCard">
       <View className="flex-row items-center justify-between mb-3">
         <View className="flex-row items-center">
           <View className="w-10 h-10 bg-zinc-800 dark:bg-zinc-700 rounded-full" />

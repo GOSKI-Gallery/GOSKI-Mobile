@@ -35,7 +35,7 @@ export default function Post() {
   }, [fetchPosts, user, setInitialLikes, setInitialFollowing]);
 
   return (
-    <View className="flex-1 pt-[110px]">
+    <View className="flex-1">
       <PostCard
         isLoading={isLoading}
         refreshing={refreshing}

@@ -8,9 +8,5 @@ export default function ScreenWrapper({
   children: React.ReactNode;
   className?: string;
 }) {
-  return (
-    <View className={`flex-1 bg-zinc-950 dark:bg-zinc-950 ${className}`}>
-      {children}
-    </View>
-  );
+  return <View className={`flex-1 bg-neutral-body ${className}`}>{children}</View>;
 }

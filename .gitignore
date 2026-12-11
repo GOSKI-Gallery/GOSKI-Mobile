@@ -7,6 +7,7 @@ node_modules/
 .expo/
 dist/
 web-build/
+.playwright-web/
 expo-env.d.ts
 
 # Native
@@ -33,6 +34,12 @@ yarn-error.*
 # coverage
 coverage/
 
+# playwright
+test-results/
+playwright-report/
+blob-report/
+.playwright/
+
 # local env files
 .env*.local
 .env 
@@ -48,7 +55,8 @@ coverage/
 .vscode/
 
 # lockfiles
-package-lock.json
+# npm é o package manager oficial do projeto (ver .github/workflows/ci.yml e cd.yml);
+# o package-lock.json é versionado.
 
 # plans
 .opencode/plans/
